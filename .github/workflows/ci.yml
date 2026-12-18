@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests and deterministic checks
+        run: |
+          chmod +x bin/ara1718
+          ./bin/ara1718 --version
+          make check
+      - name: Demo and example
+        run: |
+          ./bin/ara1718 demo
+          ./bin/ara1718 plan exemplo/plan.json
+      - name: Deterministic chart
+        run: |
+          ./bin/ara1718 grafico /tmp/ara1718-grafico.svg
+          diff assets/grafico.svg /tmp/ara1718-grafico.svg
