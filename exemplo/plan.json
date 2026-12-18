@@ -1,0 +1,10 @@
+{
+  "sport": "running",
+  "minutes": 15,
+  "stiffness": 6,
+  "joints": [
+    "ankles",
+    "hips",
+    "thoracic"
+  ]
+}
